@@ -13,6 +13,7 @@ function updateFact() {
 
   const textEl = document.getElementById("fact-text");
   const imgEl = document.getElementById("fact-image");
+  const imageWrapper = imgEl.parentElement;
   const popupEl = document.getElementById("info-popup");
 
   // Reset fade
@@ -28,6 +29,7 @@ function updateFact() {
 
   // Remove old orientation classes
   imgEl.classList.remove("landscape", "portrait");
+  imageWrapper.classList.remove("image-loaded");
 
   // Load image and detect orientation AFTER it loads
   imgEl.onload = () => {
@@ -36,6 +38,8 @@ function updateFact() {
     } else {
       imgEl.classList.add("portrait");
     }
+
+    imageWrapper.classList.add("image-loaded");
 
     // Fade back in AFTER orientation is applied
     imgEl.classList.remove("fade-out");
